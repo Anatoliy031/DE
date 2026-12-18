@@ -3,163 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поздравление с Днём Энергетики!</title>
-    <!-- Подключаем современный шрифт -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>GitHub Pages | Привет!</title>
+    
+    <!-- Подключение шрифтов Inter (похож на GitHub UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
     <style>
-        /* Общие стили */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-color: #0d1117; /* Глубокий черный фон */
+            --text-color: #8b949e; /* Серый текст по умолчанию */
+            --accent-color: #21262d; /* Светло-синий для заголовков */
+            --primary-font: 'Inter', sans-serif;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: linear-gradient(45deg, #1e3c72, #2a5298);
-            color: white;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--accent-color);
+            font-family: var(--primary-font);
             height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
         }
 
-        /* Эффект плавающих кругов на фоне */
-        .background-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.6;
-            animation: float 15s infinite ease-in-out alternate;
-        }
-
-        .shape:nth-child(1) { width: 300px; height: 300px; background: #ff4757; top: -50px; left: -50px; animation-delay: 0s; }
-        .shape:nth-child(2) { width: 400px; height: 400px; background: #2ed573; bottom: -100px; right: -100px; animation-delay: 2s; }
-        .shape:nth-child(3) { width: 200px; height: 200px; background: #5352ed; top: 40%; left: 60%; animation-delay: 4s; }
-
-        @keyframes float {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-20px); }
-        }
-
-        /* Контейнер текста */
-        .card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 4rem;
-            border-radius: 20px;
+        .container {
             text-align: center;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            animation: cardSlideUp 1s ease-out;
+            padding: 3rem;
+            border-radius: 12px;
+            max-width: 600px;
+            background: rgba(15, 17, 23, 0.9);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #30363d;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            /* Подсветка при наведении (как у репозиториев) */
+        }
+
+        /* Адаптивный текст для мобилок */
+        @media (max-width: 600px) {
+            .container {
+                padding: 2rem;
+            }
         }
 
         h1 {
-            font-size: 3rem;
+            font-size: 3rem; /* Адаптивный размер */
             margin-bottom: 0.5rem;
-            background: -webkit-linear-gradient(#4fd1ff, #66d9ef);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            color: #e0f7fa; /* Очень легкий синий оттенок текста для контраста */
-        }
-
-        .highlight {
-            color: #fff;
             font-weight: 600;
         }
 
+        .date {
+            color: var(--text-color);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            display: block;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Кнопка */
         .btn {
             display: inline-block;
-            padding: 15px 40px;
-            background-color: #ff6b81;
-            color: white;
+            margin-top: 2rem;
+            padding: 0.8rem 2rem;
             text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
+            color: #fff;
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            border-radius: 4px; /* Скругление как у GitHub */
+            font-size: 0.9rem;
+            transition: all 0.2s;
         }
 
         .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255, 107, 129, 0.4);
+            background-color: var(--accent-color);
+            border-color: transparent;
         }
-
-        /* Анимация появления элементов */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.8s ease-out;
-        }
-
-        .visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @keyframes cardSlideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
     </style>
 </head>
 <body>
 
-    <!-- Фоновые фигуры -->
-    <div class="background-shapes">
-        <div class="shape"></div>
-        <div class="shape"></div>
-        <div class="shape"></div>
-    </div>
+    <div class="container">
+        <!-- Если хочешь убрать дату, просто удали строку .date -->
+        <span class="date" id="current-date"></span>
+        
+        <h1>Hello, Developer!</h1>
+        
+        <p class="subtitle">
+            Это первая страница моего GitHub Pages. 
+            Добро пожаловать на свою личную экосистему.
+        </p>
 
-    <!-- Картинка на фоне (затенена) -->
-    <div style="position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.2); z-index:-1;"></div>
-
-    <div class="card">
-        <h1 id="date-text"></h1>
-        <p class="fade-in">Мир заслуживает лучших решений. Успех — это не просто цель, а привычка быть <span class="highlight">энергетическими!</span></p>
-        <div style="margin-top: 2rem;">
-            <a href="#" class="btn">Читать статьи</a>
-        </div>
+        <!-- Пример ссылки на код или GitHub -->
+        <a href="https://github.com" target="_blank" rel="noreferrer" class="btn">
+            Написать мне на GitHub
+        </a>
     </div>
 
     <script>
-        // Получаем сегодняшнюю дату автоматически
-        const dateElement = document.getElementById('date-text');
-        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-
-        // Функция для форматирования даты
-        function formatDate(dateString) {
-            return new Date(dateString).toLocaleDateString('ru-RU', options);
-        }
-
-        // Запускает катсхед с задержкой 50мс (эффект релаксации)
-        setTimeout(() => {
-            dateElement.classList.add('fade-in');
-            
-            const now = new Date();
-            dateElement.innerText = formatDate(now);
-
-            document.querySelectorAll('.fade-in').forEach(el => {
-                el.classList.add('visible');
-            });
-        }, 50);
+        // Автоматически обновляет дату каждые секунду (для демонстрации)
+        const dateElement = document.getElementById('current-date');
+        
+        setInterval(() => {
+            // Форматируем дату (например: "25 октября 2023")
+            dateElement.innerText = new Date().toLocaleDateString('ru-RU'); 
+        }, 1000);
     </script>
 
 </body>
